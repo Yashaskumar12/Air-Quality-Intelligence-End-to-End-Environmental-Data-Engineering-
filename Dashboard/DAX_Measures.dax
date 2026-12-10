@@ -1,0 +1,142 @@
+// =======================================================================
+// AIR QUALITY INTELLIGENCE - POWER BI DAX MEASURES
+// =======================================================================
+
+// --- 1. CORE KPI MEASURES ---
+
+Average AQI = 
+AVERAGE(cleaned_air_quality[AQI])
+
+Maximum AQI = 
+MAX(cleaned_air_quality[AQI])
+
+Minimum AQI = 
+MIN(cleaned_air_quality[AQI])
+
+Total Cities = 
+DISTINCTCOUNT(cleaned_air_quality[City])
+
+Total Records Analyzed = 
+COUNTROWS(cleaned_air_quality)
+
+Poor AQI Days = 
+CALCULATE(
+    COUNTROWS(cleaned_air_quality),
+    cleaned_air_quality[AQI] > 200
+)
+
+Poor AQI Percentage = 
+DIVIDE(
+    [Poor AQI Days],
+    [Total Records Analyzed],
+    0
+)
+
+Severe AQI Days = 
+CALCULATE(
+    COUNTROWS(cleaned_air_quality),
+    cleaned_air_quality[AQI] > 400
+)
+
+Good AQI Days = 
+CALCULATE(
+    COUNTROWS(cleaned_air_quality),
+    cleaned_air_quality[AQI] <= 50
+)
+
+// --- 2. DYNAMIC CPCB AQI CATEGORY & HEALTH ADVISORY ---
+
+AQI Category = 
+SWITCH(
+    TRUE(),
+    [Average AQI] <= 50, "Good",
+    [Average AQI] <= 100, "Satisfactory",
+    [Average AQI] <= 200, "Moderate",
+    [Average AQI] <= 300, "Poor",
+    [Average AQI] <= 400, "Very Poor",
+    "Severe"
+)
+
+AQI Color Code = 
+SWITCH(
+    [AQI Category],
+    "Good", "#00B050",
+    "Satisfactory", "#92D050",
+    "Moderate", "#FFFF00",
+    "Poor", "#FFC000",
+    "Very Poor", "#FF0000",
+    "Severe", "#7E0023",
+    "#CCCCCC"
+)
+
+AQI Health Advisory = 
+SWITCH(
+    [AQI Category],
+    "Good", "Minimal health impact. Air quality is considered safe for all activities.",
+    "Satisfactory", "Minor breathing discomfort to sensitive individuals and children with asthma.",
+    "Moderate", "Breathing discomfort to individuals with lung diseases (asthma) and heart ailments.",
+    "Poor", "Breathing discomfort to most people on prolonged exposure. Limit outdoor exertion.",
+    "Very Poor", "Respiratory illness on prolonged exposure. Significant risk across the population.",
+    "Severe", "Emergency condition: Healthy people experience reduced stamina; serious respiratory crisis."
+)
+
+// --- 3. POLLUTANT RATIOS & METRICS ---
+
+Average PM2.5 = 
+AVERAGE(cleaned_air_quality[PM2.5])
+
+Average PM10 = 
+AVERAGE(cleaned_air_quality[PM10])
+
+Average NO2 = 
+AVERAGE(cleaned_air_quality[NO2])
+
+Average SO2 = 
+AVERAGE(cleaned_air_quality[SO2])
+
+Average CO = 
+AVERAGE(cleaned_air_quality[CO])
+
+Average O3 = 
+AVERAGE(cleaned_air_quality[O3])
+
+PM2.5 to PM10 Ratio = 
+DIVIDE([Average PM2.5], [Average PM10], BLANK())
+
+// --- 4. ADVANCED ANALYTICAL MEASURES ---
+
+Most Polluted City Name = 
+TOPN(
+    1,
+    VALUES(cleaned_air_quality[City]),
+    [Average AQI],
+    DESC
+)
+
+Cleanest City Name = 
+TOPN(
+    1,
+    VALUES(cleaned_air_quality[City]),
+    [Average AQI],
+    ASC
+)
+
+Winter AQI Average = 
+CALCULATE(
+    [Average AQI],
+    cleaned_air_quality[Season] = "Winter"
+)
+
+Monsoon AQI Average = 
+CALCULATE(
+    [Average AQI],
+    cleaned_air_quality[Season] = "Monsoon"
+)
+
+Seasonal Cleansing Rate = 
+DIVIDE(
+    [Winter AQI Average] - [Monsoon AQI Average],
+    [Winter AQI Average],
+    0
+)
+

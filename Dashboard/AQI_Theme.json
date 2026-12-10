@@ -1,0 +1,30 @@
+{
+  "name": "CPCB Air Quality Intelligence Theme",
+  "dataColors": [
+    "#00B050",
+    "#92D050",
+    "#FFD700",
+    "#FF9933",
+    "#FF3333",
+    "#7E0023",
+    "#1E3A8A",
+    "#0284C7"
+  ],
+  "background": "#F8F9FA",
+  "foreground": "#1F2937",
+  "tableAccent": "#1E3A8A",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "outspace": [{ "color": { "solid": { "color": "#F8F9FA" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E5E7EB" } }, "radius": 8 }]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#1E3A8A" } }, "fontSize": 24 }],
+        "categoryLabels": [{ "color": { "solid": { "color": "#4B5563" } }, "fontSize": 10 }]
+      }
+    }
+  }
+}
